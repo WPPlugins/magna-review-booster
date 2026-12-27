@@ -1,0 +1,149 @@
+/* Magna Review Booster - public review form and testimonials. */
+.magna-rb {
+	--magna-rb-accent: #c9a24b;
+	--magna-rb-ink: #0e1424;
+	--magna-rb-bg: #fff;
+	--magna-rb-text: #0e1424;
+	--magna-rb-muted: #5b6477;
+	--magna-rb-line: #e3e0d8;
+	--magna-rb-field: #fbfaf7;
+	box-sizing: border-box;
+	max-width: 560px;
+	margin: 24px auto;
+	color: var(--magna-rb-text);
+	font-size: 16px;
+	line-height: 1.5;
+}
+.magna-rb *,
+.magna-rb *::before,
+.magna-rb *::after { box-sizing: border-box; }
+.magna-rb--dark {
+	--magna-rb-bg: #0e1424;
+	--magna-rb-text: #f5f1e8;
+	--magna-rb-muted: #aab1c2;
+	--magna-rb-line: #2a3248;
+	--magna-rb-field: #161c2e;
+}
+.magna-rb__card {
+	background: var(--magna-rb-bg);
+	border: 1px solid var(--magna-rb-line);
+	border-radius: 18px;
+	padding: 28px 24px 22px;
+	box-shadow: 0 12px 32px rgba(14, 20, 36, 0.1);
+}
+.magna-rb__kicker {
+	margin: 0 0 4px;
+	color: var(--magna-rb-accent);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.magna-rb .magna-rb__title {
+	margin: 0 0 8px;
+	color: var(--magna-rb-text);
+	font-size: 28px;
+	line-height: 1.2;
+}
+.magna-rb__intro,
+.magna-rb__sub { margin: 0 0 16px; color: var(--magna-rb-muted); }
+.magna-rb__alert {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border-left: 4px solid #d63638;
+	background: rgba(214, 54, 56, 0.08);
+	border-radius: 6px;
+}
+.magna-rb__stars { margin: 0 0 18px; padding: 0; border: 0; text-align: center; }
+.magna-rb__stars legend { width: 100%; margin-bottom: 4px; padding: 0; color: var(--magna-rb-muted); font-size: 14px; text-align: center; }
+.magna-rb__stars-row { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+.magna-rb__stars-row input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.magna-rb__stars-row label {
+	padding: 2px 4px;
+	color: var(--magna-rb-line);
+	font-size: 42px;
+	line-height: 1;
+	cursor: pointer;
+	transition: color 0.12s, transform 0.08s;
+}
+.magna-rb--light .magna-rb__stars-row label { color: #d9d4c7; }
+.magna-rb__stars-row label:hover,
+.magna-rb__stars-row label:hover ~ label,
+.magna-rb__stars-row input:checked ~ label { color: var(--magna-rb-accent); }
+.magna-rb__stars-row label:hover { transform: scale(1.08); }
+.magna-rb__stars-row input:focus-visible + label { outline: 2px solid var(--magna-rb-accent); outline-offset: 2px; border-radius: 6px; }
+.magna-rb__label { margin: 0 0 8px; font-weight: 700; }
+.magna-rb__or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--magna-rb-muted); font-size: 14px; }
+.magna-rb__or::before,
+.magna-rb__or::after { content: ""; flex: 1; height: 1px; background: var(--magna-rb-line); }
+.magna-rb .magna-rb__btn {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 14px 16px;
+	border: 2px solid var(--magna-rb-accent);
+	border-radius: 12px;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+.magna-rb .magna-rb__btn--primary { background: var(--magna-rb-accent); color: var(--magna-rb-ink); }
+.magna-rb .magna-rb__btn--primary:hover,
+.magna-rb .magna-rb__btn--primary:focus { filter: brightness(0.93); color: var(--magna-rb-ink); }
+.magna-rb .magna-rb__btn--secondary { margin-top: 14px; background: transparent; color: var(--magna-rb-text); }
+.magna-rb .magna-rb__btn--secondary:hover,
+.magna-rb .magna-rb__btn--secondary:focus { background: rgba(201, 162, 75, 0.12); }
+.magna-rb__field-label { display: block; margin: 10px 0 4px; color: var(--magna-rb-muted); font-size: 14px; }
+.magna-rb textarea,
+.magna-rb input[type="text"],
+.magna-rb input[type="email"] {
+	width: 100%;
+	padding: 11px 13px;
+	border: 1px solid var(--magna-rb-line);
+	border-radius: 10px;
+	background: var(--magna-rb-field);
+	color: var(--magna-rb-text);
+	font: inherit;
+}
+.magna-rb textarea:focus,
+.magna-rb input:focus { border-color: var(--magna-rb-accent); outline: 2px solid transparent; box-shadow: 0 0 0 2px rgba(201, 162, 75, 0.35); }
+.magna-rb__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.magna-rb__check { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 14px; }
+.magna-rb__check input { margin-top: 4px; }
+.magna-rb__hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.magna-rb__fine { margin: 12px 0 0; color: var(--magna-rb-muted); font-size: 13px; text-align: center; }
+.magna-rb__fine a { color: inherit; }
+.magna-rb__done { text-align: center; }
+.magna-rb__tick { display: block; color: var(--magna-rb-accent); font-size: 48px; line-height: 1.1; }
+.magna-rb .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+@media (max-width: 480px) {
+	.magna-rb__card { padding: 22px 16px 18px; }
+	.magna-rb__row { grid-template-columns: 1fr; }
+	.magna-rb__stars-row label { font-size: 38px; }
+}
+
+/* Testimonials */
+.magna-rb-testimonials { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: none; }
+.magna-rb-testimonial {
+	margin: 0;
+	padding: 20px;
+	border: 1px solid var(--magna-rb-line);
+	border-radius: 14px;
+	background: var(--magna-rb-bg);
+	color: var(--magna-rb-text);
+}
+.magna-rb-testimonial__stars { color: var(--magna-rb-accent); font-size: 18px; letter-spacing: 2px; }
+.magna-rb-testimonial blockquote { margin: 8px 0 12px; padding: 0; border: 0; font-size: 16px; font-style: normal; }
+.magna-rb-testimonial blockquote p { margin: 0; }
+.magna-rb-testimonial figcaption { color: var(--magna-rb-muted); font-size: 14px; font-weight: 700; }
+.magna-rb__empty { padding: 12px; border: 1px dashed #c3c4c7; color: #50575e; }
